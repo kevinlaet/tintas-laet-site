@@ -675,6 +675,14 @@ function flattenOptions(p) {
   const opts = [];
   const corPrecificada = p.cores && p.cores.some(c => c.preco_balde);
   if (corPrecificada) {
+    // Produtos em que a Branca não está na lista de cores (ex.: Esmalte Ecológico): o preço dela fica em p.precos.
+    const temBrancaNaLista = p.cores.some(c => c.borda || /^branc[oa]\b/i.test(c.nome));
+    if (p.tem_branca && !temBrancaNaLista && p.precos) {
+      p.precos.filter(pr => /branca/i.test(pr.desc)).forEach(pr => {
+        const tam = pr.desc.replace(/\s*—\s*branca\s*$/i, '');
+        opts.push({ label: `Branco — ${tam}`, valor: pr.valor });
+      });
+    }
     p.cores.forEach(c => {
       const tamBalde = c.tam_balde || p.tam_balde_default || '17L';
       const tamGalao = c.tam_galao || p.tam_galao_default || '3,4L';
