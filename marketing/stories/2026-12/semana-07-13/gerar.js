@@ -11,6 +11,20 @@ const PAL = JSON.parse(fs.readFileSync(path.join(R, "identidade/cores/paleta-ofi
 const cor = (n) => PAL.find((c) => c.nome === n).hex;
 const ZAPN = "(11) 97714-0964";
 const ZAP = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.4-3.3-3-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.1-.7z"/></svg>';
+const RF = (p) => path.join(R, p), FR = (p) => "/home/user/tintas-laet-painel/render-worker/assets/fotos-reais/" + p;
+const FOTOS = {
+  "seg-07": [[RF("marketing/conteudo/emborrachada-chuva-2026-11-17/ia-laje-chuva.png"), "center 60%"], [RF("marketing/conteudo/emborrachada-chuva-2026-11-17/ia-aplicando.png"), "center"], [RF("marketing/conteudo/emborrachada-chuva-2026-11-17/ia-depois-laje.png"), "center 70%"]],
+  "ter-08": [[RF("site/images/hero-novo/sala-amarelo-dourado.webp"), "70% center"], [RF("site/images/hero-novo/sala-azul-jazz.webp"), "70% center"], [RF("site/images/hero-novo/sala-espaco-verde.webp"), "70% center"]],
+  "qua-09": [[FR("ia-retirada-app.jpg"), "40% center"], [FR("loja-interior-rampa.jpg"), "center"], [FR("prateleira-tintas-1.jpg"), "center"]],
+  "qui-10": [[RF("site/images/hero-novo/sala-roma.webp"), "70% center"], [RF("site/images/hero-novo/sala-roma.webp"), "30% center"], [RF("site/images/hero-novo/sala-espaco-verde.webp"), "70% center"]],
+  "sex-11": [[RF("marketing/stories/2026-11/semana-23/ia-sab-pintando.png"), "center"], [FR("ia-retirada-app.jpg"), "60% center"], [FR("ia-pintando-laranja.jpg"), "30% center"]],
+  "sab-12": [[FR("loja-interior-rampa.jpg"), "center"], [FR("prateleira-tintas-1.jpg"), "center"], [FR("prateleira-tintas-2.jpg"), "center"]],
+  "dom-13": [[RF("site/images/hero-novo/sala-amarelo-dourado.webp"), "70% center"], [RF("marketing/stories/2026-11/semana-16-22-v2/ia-dom-parede-nova.png"), "center"], [RF("site/images/hero-novo/sala-azul-laet.webp"), "70% center"]],
+  "qua-09-tinta-urgente": [[FR("ia-retirada-app.jpg"), "45% center"], [FR("loja-interior-rampa.jpg"), "center 40%"], [FR("prateleira-tintas-1.jpg"), "center"], [FR("ia-retirada-app.jpg"), "70% center"]],
+  "dom-13-parede-nova": [[RF("site/images/hero-novo/sala-amarelo-dourado.webp"), "70% center"], [RF("marketing/stories/2026-11/semana-16-22-v2/ia-dom-parede-nova.png"), "center"], [RF("site/images/hero-novo/sala-espaco-verde.webp"), "70% center"], [RF("site/images/hero-novo/sala-azul-laet.webp"), "70% center"]],
+};
+let FOTO_DIA = null, FOTO_I = 0;
+const bg = () => { const [f, pos] = FOTO_DIA[FOTO_I++ % FOTO_DIA.length]; return `<div class="foto" style="background-image:url('file://${f}');background-position:${pos}"></div><div class="veu"></div><div class="grao"></div>`; };
 let TEMA = null;
 const TEMA_DO = { "seg-07": "chuva", "ter-08": "festas", "qua-09": "urgente", "qui-10": "natal", "sex-11": "sextou", "sab-12": "lojas", "dom-13": "energia", "qua-09-tinta-urgente": "urgente", "dom-13-parede-nova": "energia" };
 const PARC = "Parcele em até 12x sem juros (consulte as condições)";
@@ -26,10 +40,10 @@ const cta = (v, frase = "Chama no WhatsApp") => v === "ig"
 const rodape = (t = "@tintaslaet · tintaslaet.com") => `<div class="mini">${t}</div>`;
 
 // story: topo (logo + pílula + sub) a partir de 230px; meio livre; base (CTA) acaba em 1590px
-const story = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1920, html: `<img class="fitas" src="${TEMA ? `FITAS/t-${TEMA}-s.png` : `FITAS/f-s${fitas}.png`}">
+const story = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1920, html: `${bg()}
   <img class="logo" src="LOGO" style="top:215px;height:118px"><div class="topo" style="top:380px">${topo}</div>${meio}
   <div class="base" style="bottom:330px">${base}</div>` });
-const feed = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1350, html: `<img class="fitas" src="${TEMA ? `FITAS/t-${TEMA}-f.png` : `FITAS/f-f${fitas}.png`}">
+const feed = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1350, html: `${bg()}
   <img class="logo" src="LOGO" style="top:70px;height:100px"><div class="topo" style="top:205px">${topo}</div>${meio}
   <div class="base" style="bottom:70px">${base}</div>` });
 const cards = (itens, top, cls = "") => `<div class="cards ${cls}" style="top:${top}px">${itens.map(([a, b, n]) =>
@@ -113,29 +127,32 @@ const CSS = (W, H) => `@font-face{font-family:"Montserrat";font-weight:800;src:u
 @font-face{font-family:"Montserrat";font-weight:700;src:url("file://${FONTES}/Montserrat-Bold.ttf")}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:${W}px;height:${H}px;overflow:hidden}
 body{background:#071634;font-family:'Poppins',sans-serif;color:#fff;position:relative}
-body::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 45% at 50% 55%,#0B2452 0%,#071634 70%)}
-.fitas{position:absolute;left:0;top:0;width:${W}px;height:${H}px}
+
+.foto{position:absolute;inset:0;background-size:cover}
+.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,40,.92) 0%,rgba(4,16,40,.72) 26%,rgba(4,16,40,.18) 46%,rgba(4,16,40,.10) 58%,rgba(4,16,40,.78) 80%,rgba(4,16,40,.95) 100%)}
+.grao{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .logo{position:absolute;left:50%;transform:translateX(-50%);z-index:5}
 .topo{position:absolute;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:6}
-.pill{background:#FFC107;color:#062B63;font-family:'Montserrat';font-weight:800;line-height:1.02;letter-spacing:-.02em;padding:26px 46px 24px;border-radius:999px}
+.pill{box-shadow:0 14px 34px rgba(0,0,0,.35);background:#FFC107;color:#062B63;font-family:'Montserrat';font-weight:800;line-height:1.02;letter-spacing:-.02em;padding:26px 46px 24px;border-radius:999px}
 .pill br+*{}
 .sub{margin-top:28px;font-size:40px;font-weight:500;line-height:1.3;color:#F2F5FB;max-width:900px;text-shadow:0 2px 6px rgba(2,8,20,.95),0 0 22px rgba(2,8,20,.9)}
 .latas{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;z-index:4}
 .lt{position:relative;display:flex;align-items:flex-end}.lt img{position:relative;z-index:2}
-.sh{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75) 0%,rgba(0,0,0,.3) 45%,transparent 72%);z-index:1}
+.sh{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);height:40px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.8) 0%,rgba(0,0,0,.35) 45%,transparent 72%);z-index:1}
+.lt img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
 .base{position:absolute;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;gap:18px;z-index:6}
-.cta{display:flex;align-items:center;gap:22px;background:#25D366;color:#fff;border-radius:999px;padding:22px 52px 22px 34px;font-family:'Montserrat';font-weight:800;font-size:54px;letter-spacing:-.01em}
+.cta{box-shadow:0 16px 36px rgba(0,0,0,.35);display:flex;align-items:center;gap:22px;background:#25D366;color:#fff;border-radius:999px;padding:22px 52px 22px 34px;font-family:'Montserrat';font-weight:800;font-size:54px;letter-spacing:-.01em}
 .cta svg{width:66px;height:66px;flex:none}.cta small{display:block;font-family:'Poppins';font-weight:600;font-size:26px;letter-spacing:0;line-height:1.1}.cta span{line-height:1.05}.cta b{font-size:44px}
-.mini{font-size:26px;font-weight:600;color:#C9D5EA;text-align:center}
+.mini{font-size:26px;font-weight:600;color:#E6ECF7;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.8)}
 .cards{position:absolute;left:90px;right:90px;display:flex;flex-direction:column;gap:22px;z-index:6}
-.cd{display:flex;align-items:center;gap:26px;background:#0D2B63;border:2px solid #1D4A9A;border-radius:28px;padding:28px 34px}
+.cd{display:flex;align-items:center;gap:26px;background:rgba(6,24,58,.62);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:28px 34px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cd b{display:block;font-family:'Montserrat';font-weight:800;font-size:42px;line-height:1.1}.cd span{display:block;font-size:31px;color:#C9D5EA;margin-top:6px;line-height:1.25}
 .cd i{flex:none;font-style:normal;width:84px;height:84px;border-radius:50%;background:#FFC107;color:#062B63;font-family:'Montserrat';font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center}
 .cards.prob .cd b{color:#FFC107}
 .cards.apps{flex-direction:row;flex-wrap:wrap}.cards.apps .cd{width:calc(50% - 11px);justify-content:center;padding:44px 20px}.cards.apps .cd b{font-size:50px}
 .cards.lojas{gap:16px}.cards.lojas .cd{padding:22px 32px}.cards.lojas .cd b{font-size:36px}.cards.lojas .cd span{font-size:28px;color:#FFC107}
 .duas{position:absolute;left:90px;right:90px;display:flex;gap:40px;z-index:6}.duas div{flex:1;text-align:center}
-.duas i{display:block;height:400px;border-radius:36px;border:6px solid #fff}.duas b{display:block;margin-top:22px;font-family:'Montserrat';font-weight:800;font-size:44px}
+.duas i{display:block;height:400px;border-radius:36px;border:6px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.4)}.duas b{text-shadow:0 2px 10px rgba(0,0,0,.8);display:block;margin-top:22px;font-family:'Montserrat';font-weight:800;font-size:44px}
 .sticker{position:absolute;left:150px;right:150px;border:4px dashed rgba(255,255,255,.18);border-radius:40px;display:flex;align-items:center;justify-content:center;z-index:6}
 .sticker span{display:none}
 .arraste{font-family:'Montserrat';font-weight:800;font-size:38px;color:#FFC107}`;
@@ -156,8 +173,8 @@ const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><link href
     await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(150); fs.mkdirSync(path.dirname(out), { recursive: true }); await pg.screenshot({ path: out }); n++; };
   for (const v of ["ig", "balcao"]) {
     const pasta = v === "ig" ? "instagram" : "balconista";
-    for (const [dia, f] of Object.entries(DIAS)) { TEMA = TEMA_DO[dia]; const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(D, pasta, `${dia}-${i + 1}.png`)); }
-    for (const [nome, f] of Object.entries(CARROSSEIS)) { TEMA = TEMA_DO[nome]; const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(FEED, pasta, `${nome}-${i + 1}.png`)); }
+    for (const [dia, f] of Object.entries(DIAS)) { FOTO_DIA = FOTOS[dia]; FOTO_I = 0; const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(D, pasta, `${dia}-${i + 1}.png`)); }
+    for (const [nome, f] of Object.entries(CARROSSEIS)) { FOTO_DIA = FOTOS[nome]; FOTO_I = 0; const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(FEED, pasta, `${nome}-${i + 1}.png`)); }
   }
   await b.close(); console.log("ok", n, "artes");
 })();
