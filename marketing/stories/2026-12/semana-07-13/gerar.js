@@ -11,6 +11,8 @@ const PAL = JSON.parse(fs.readFileSync(path.join(R, "identidade/cores/paleta-ofi
 const cor = (n) => PAL.find((c) => c.nome === n).hex;
 const ZAPN = "(11) 97714-0964";
 const ZAP = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.4-3.3-3-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.1-.7z"/></svg>';
+let TEMA = null;
+const TEMA_DO = { "seg-07": "chuva", "ter-08": "festas", "qua-09": "urgente", "qui-10": "natal", "sex-11": "sextou", "sab-12": "lojas", "dom-13": "energia", "qua-09-tinta-urgente": "urgente", "dom-13-parede-nova": "energia" };
 const PARC = "Parcele em até 12x sem juros (consulte as condições)";
 
 // ---------- blocos ----------
@@ -24,10 +26,10 @@ const cta = (v, frase = "Chama no WhatsApp") => v === "ig"
 const rodape = (t = "@tintaslaet · tintaslaet.com") => `<div class="mini">${t}</div>`;
 
 // story: topo (logo + pílula + sub) a partir de 230px; meio livre; base (CTA) acaba em 1590px
-const story = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1920, html: `<img class="fitas" src="FITAS/f-s${fitas}.png">
+const story = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1920, html: `<img class="fitas" src="${TEMA ? `FITAS/t-${TEMA}-s.png` : `FITAS/f-s${fitas}.png`}">
   <img class="logo" src="LOGO" style="top:215px;height:118px"><div class="topo" style="top:380px">${topo}</div>${meio}
   <div class="base" style="bottom:330px">${base}</div>` });
-const feed = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1350, html: `<img class="fitas" src="FITAS/f-f${fitas}.png">
+const feed = (topo, meio, base, fitas = 1) => ({ W: 1080, H: 1350, html: `<img class="fitas" src="${TEMA ? `FITAS/t-${TEMA}-f.png` : `FITAS/f-f${fitas}.png`}">
   <img class="logo" src="LOGO" style="top:70px;height:100px"><div class="topo" style="top:205px">${topo}</div>${meio}
   <div class="base" style="bottom:70px">${base}</div>` });
 const cards = (itens, top, cls = "") => `<div class="cards ${cls}" style="top:${top}px">${itens.map(([a, b, n]) =>
@@ -117,7 +119,7 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(ell
 .topo{position:absolute;left:70px;right:70px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:6}
 .pill{background:#FFC107;color:#062B63;font-family:'Montserrat';font-weight:800;line-height:1.02;letter-spacing:-.02em;padding:26px 46px 24px;border-radius:999px}
 .pill br+*{}
-.sub{margin-top:28px;font-size:40px;font-weight:500;line-height:1.3;color:#E6ECF7;max-width:900px}
+.sub{margin-top:28px;font-size:40px;font-weight:500;line-height:1.3;color:#F2F5FB;max-width:900px;text-shadow:0 2px 6px rgba(2,8,20,.95),0 0 22px rgba(2,8,20,.9)}
 .latas{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;z-index:4}
 .lt{position:relative;display:flex;align-items:flex-end}.lt img{position:relative;z-index:2}
 .sh{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75) 0%,rgba(0,0,0,.3) 45%,transparent 72%);z-index:1}
@@ -147,13 +149,15 @@ const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><link href
     if (!fs.existsSync(path.join(B, `f-s${i}.png`))) execFileSync("python3", ["-I", path.join(D, "fitas.py"), "1080", "1920", path.join(B, `f-s${i}.png`), String(i * 7), String(sb[0]), String(sb[1])]);
     if (i <= 4 && !fs.existsSync(path.join(B, `f-f${i}.png`))) execFileSync("python3", ["-I", path.join(D, "fitas.py"), "1080", "1350", path.join(B, `f-f${i}.png`), String(i * 11), ".46", ".84"]);
   }
+  for (const tm of ["chuva", "festas", "urgente", "natal", "sextou", "lojas", "energia"]) for (const [suf, w, h] of [["s", 1080, 1920], ["f", 1080, 1350]])
+    if (!fs.existsSync(path.join(B, `t-${tm}-${suf}.png`))) execFileSync("python3", ["-I", path.join(D, "temas.py"), tm, String(w), String(h), path.join(B, `t-${tm}-${suf}.png`)]);
   const b = await chromium.launch(); const pg = await b.newPage(); let n = 0;
   const render = async (p, out) => { await pg.setViewportSize({ width: p.W, height: p.H }); const tmp = path.join(B, "peca.html"); fs.writeFileSync(tmp, html(p)); await pg.goto("file://" + tmp, { waitUntil: "networkidle" });
     await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(150); fs.mkdirSync(path.dirname(out), { recursive: true }); await pg.screenshot({ path: out }); n++; };
   for (const v of ["ig", "balcao"]) {
     const pasta = v === "ig" ? "instagram" : "balconista";
-    for (const [dia, f] of Object.entries(DIAS)) { const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(D, pasta, `${dia}-${i + 1}.png`)); }
-    for (const [nome, f] of Object.entries(CARROSSEIS)) { const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(FEED, pasta, `${nome}-${i + 1}.png`)); }
+    for (const [dia, f] of Object.entries(DIAS)) { TEMA = TEMA_DO[dia]; const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(D, pasta, `${dia}-${i + 1}.png`)); }
+    for (const [nome, f] of Object.entries(CARROSSEIS)) { TEMA = TEMA_DO[nome]; const arts = f(v); for (let i = 0; i < arts.length; i++) await render(arts[i], path.join(FEED, pasta, `${nome}-${i + 1}.png`)); }
   }
   await b.close(); console.log("ok", n, "artes");
 })();
