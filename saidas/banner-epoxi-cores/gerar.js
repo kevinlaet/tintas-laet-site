@@ -1,4 +1,5 @@
 // Banner de loja 100 x 150 cm (vertical) — Epóxi Base Água em 16 cores. SEM PREÇO.
+// v2 (15/12): estética do catálogo final do Kevin (azul royal, barra amarela, ondas de tinta da capa do catálogo, cartões azul-marinho).
 // Arte com 1 cm de sangria em cada lado (102 x 152 cm). 1 px CSS = 1 mm.
 // Faixa de 6 cm no topo e na base sem texto (bastão/ilhós). Margem de segurança de 3 cm nas laterais.
 // Render: PNG ~100 dpi no tamanho final (4080 x 6080 px) + PDF de 1 página 102 x 152 cm.
@@ -55,74 +56,66 @@ const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><tit
 @font-face { font-family:'Poppins'; font-weight:700; src:url('fonts/Poppins-Bold.woff2') format('woff2'); }
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
 html,body { width:${W}px; height:${H}px; background:#fff; }
-.pg { position:relative; width:${W}px; height:${H}px; overflow:hidden; background:#F4F7FC; color:${INK}; font-family:'Poppins',sans-serif; }
+/* mesma estética do catálogo final: azul royal, barra amarela no topo, ondas de tinta coloridas, cartões azul-marinho */
+.pg { position:relative; width:${W}px; height:${H}px; overflow:hidden; color:#fff; font-family:'Poppins',sans-serif;
+  background:radial-gradient(ellipse 900px 700px at 50% 22%, #1E63CF 0%, rgba(30,99,207,0) 70%), linear-gradient(180deg, #1550B8 0%, #0D47A1 40%, #0B3C8C 70%, #082F70 100%); }
 .abs { position:absolute; }
-.top { position:absolute; left:0; top:0; width:${W}px; height:760px; background:linear-gradient(160deg, ${BLUE} 0%, ${NAVY} 62%, #041F4A 100%);
-  clip-path:polygon(0 0, 100% 0, 100% 640px, 0 760px); }
-.top::after { content:''; position:absolute; inset:0; opacity:.16; background-image:radial-gradient(rgba(255,255,255,.9) 1.4px, transparent 1.7px); background-size:22px 22px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 90% at 100% 0%, #000, transparent 70%); mask-image:radial-gradient(ellipse 80% 90% at 100% 0%, #000, transparent 70%); }
-.faixa { position:absolute; left:0; top:0; width:${W}px; height:${H}px; background:${Y}; clip-path:polygon(0 760px, 100% 640px, 100% 652px, 0 772px); }
-.logo { position:absolute; left:44px; top:72px; height:130px; }
-.kick { position:absolute; left:52px; top:230px; display:inline-flex; align-items:center; gap:12px; background:${Y}; color:${NAVY};
-  font:800 26px/1 'Montserrat',sans-serif; letter-spacing:.14em; padding:12px 22px 11px; border-radius:8px; }
-.t1 { position:absolute; left:48px; top:280px; width:520px; font:400 108px/.9 'Bebas Neue',sans-serif; color:#fff; letter-spacing:.005em; padding-top:16px; }
-.t1 b { color:${Y}; font-weight:400; }
-.t2 { position:absolute; left:52px; top:590px; width:470px; font:600 22px/1.35 'Poppins',sans-serif; color:rgba(255,255,255,.92); }
-.t2 b { color:${Y}; font-weight:700; }
-.lata { position:absolute; left:560px; top:120px; width:420px; z-index:5; filter:drop-shadow(0 28px 30px rgba(0,0,0,.45)); }
-.selo { position:absolute; left:730px; top:520px; width:210px; height:210px; z-index:7; border-radius:50%; background:${Y}; color:${NAVY};
-  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transform:rotate(-8deg);
-  box-shadow:0 0 0 10px #fff, 0 18px 34px rgba(0,0,0,.35); }
-.selo .a { font:800 19px/1 'Montserrat',sans-serif; letter-spacing:.12em; }
-.selo .n { font:400 100px/.85 'Bebas Neue',sans-serif; padding-top:10px; }
-.selo .c { font:400 42px/.9 'Bebas Neue',sans-serif; letter-spacing:.04em; }
-.sec { position:absolute; left:56px; right:56px; top:800px; display:flex; align-items:center; gap:16px; }
-.sec h3 { font:800 32px/1 'Montserrat',sans-serif; color:${NAVY}; letter-spacing:-.01em; white-space:nowrap; }
-.sec h3 em { font-style:normal; color:${BLUE}; }
-.sec i { flex:1; height:4px; border-radius:2px; background:linear-gradient(90deg, ${Y} 0 40%, #D6DFEE 40%); }
-/* parede de azulejos: cada azulejo é uma cor */
-.wall { position:absolute; left:56px; right:56px; top:852px; display:grid; grid-template-columns:repeat(8, 1fr); gap:14px 10px;
-  background:#fff; border:2px solid #DCE4F2; border-radius:18px; padding:22px 20px 16px; box-shadow:0 18px 40px rgba(13,71,161,.10); }
-.tile .sq { aspect-ratio:1/1; border-radius:6px; box-shadow:inset 0 0 0 2px rgba(0,0,0,.07), inset 0 -10px 18px rgba(0,0,0,.05), inset 0 8px 14px rgba(255,255,255,.35); position:relative; }
-.tile .sq::after { content:''; position:absolute; left:10%; top:8%; width:34%; height:18%; border-radius:50%; background:rgba(255,255,255,.35); filter:blur(3px); transform:rotate(-20deg); }
-.tile .nm { margin-top:7px; font:700 15px/1.12 'Montserrat',sans-serif; color:${NAVY}; text-align:center; min-height:38px; }
-.aviso { position:absolute; left:56px; right:56px; top:1210px; display:flex; justify-content:space-between; font:500 17px/1.3 'Poppins',sans-serif; color:#6A7184; }
-.ben { position:absolute; left:56px; right:56px; top:1242px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-.ben div { display:flex; align-items:center; gap:12px; background:${NAVY}; color:#fff; border-radius:14px; padding:12px 14px; font:700 19px/1.15 'Montserrat',sans-serif; }
-.ben svg { flex:none; width:38px; height:38px; color:${Y}; }
-.cta { position:absolute; left:0; right:0; top:1330px; height:120px; background:linear-gradient(90deg, ${NAVY}, ${BLUE}); display:flex; align-items:center; justify-content:space-between; padding:0 56px; color:#fff; }
-.cta .l b { display:block; font:400 46px/.95 'Bebas Neue',sans-serif; color:${Y}; letter-spacing:.02em; padding-top:6px; }
-.cta .l span { display:block; margin-top:4px; font:600 18px/1.2 'Poppins',sans-serif; color:rgba(255,255,255,.85); }
-.cta .r { text-align:right; }
-.cta .r .w { display:inline-flex; align-items:center; gap:10px; background:${Y}; color:${NAVY}; border-radius:50px; padding:10px 22px; white-space:nowrap; font:800 28px/1 'Montserrat',sans-serif; }
-.cta .r .w svg { width:30px; height:30px; }
-.cta .r .s { margin-top:8px; font:700 18px/1 'Poppins',sans-serif; }
-.cta .r .s em { font-style:normal; color:${Y}; }
-.base { position:absolute; left:0; right:0; top:1450px; bottom:0; background:#041F4A; }
+.bar { position:absolute; left:0; right:0; top:0; height:22px; background:${Y}; }
+.logo { position:absolute; left:0; right:0; top:84px; text-align:center; }
+.logo img { height:178px; }
+.ln { position:absolute; left:50%; top:282px; width:70px; height:5px; margin-left:-35px; background:${Y}; border-radius:3px; }
+.t1 { position:absolute; left:0; right:0; top:300px; text-align:center; font:400 146px/.9 'Bebas Neue',sans-serif; letter-spacing:.01em; padding-top:14px; }
+.t2 { position:absolute; left:0; right:0; top:440px; text-align:center; font:400 92px/.9 'Bebas Neue',sans-serif; color:${Y}; letter-spacing:.03em; padding-top:10px; }
+.t3 { position:absolute; left:0; right:0; top:536px; text-align:center; font:700 15px/1 'Montserrat',sans-serif; letter-spacing:.42em; color:rgba(255,255,255,.85); padding-left:.42em; }
+.wave { position:absolute; left:0; top:580px; width:${W}px; height:430px; background:url('img/catalogo-capa.jpg') no-repeat; background-size:1253px auto; background-position:-116px -759px;
+  -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%); mask-image:linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%); }
+.lata { position:absolute; left:50%; top:600px; width:420px; margin-left:-210px; z-index:5; filter:drop-shadow(0 30px 32px rgba(0,0,0,.55)); }
+.chao { position:absolute; left:50%; top:985px; width:420px; height:40px; margin-left:-210px; border-radius:50%; background:radial-gradient(ellipse, rgba(0,0,0,.5), rgba(0,0,0,0) 70%); z-index:4; }
+.selo { position:absolute; left:742px; top:640px; width:196px; height:196px; z-index:7; border-radius:50%; background:${Y}; color:${NAVY};
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transform:rotate(10deg); box-shadow:0 0 0 8px #fff, 0 16px 30px rgba(0,0,0,.4); }
+.selo .a { font:800 17px/1 'Montserrat',sans-serif; letter-spacing:.12em; }
+.selo .n { font:400 96px/.85 'Bebas Neue',sans-serif; padding-top:8px; }
+.selo .c { font:400 40px/.9 'Bebas Neue',sans-serif; letter-spacing:.05em; }
+.tag2 { left:auto !important; right:78px; top:780px !important; transform:rotate(4deg) !important; text-align:right; }
+.tag { position:absolute; left:82px; top:700px; z-index:7; background:#fff; color:${NAVY}; border-radius:14px; padding:14px 18px; transform:rotate(-4deg); box-shadow:0 16px 30px rgba(0,0,0,.35); }
+.tag b { display:block; font:400 40px/.95 'Bebas Neue',sans-serif; letter-spacing:.02em; padding-top:4px; }
+.tag span { display:block; font:700 15px/1.2 'Montserrat',sans-serif; color:${BLUE}; margin-top:2px; }
+/* cartão azul-marinho com a cartela, igual aos cartões do catálogo */
+.card { position:absolute; left:52px; right:52px; top:1030px; height:312px; background:linear-gradient(135deg, #0B3C8C 0%, ${NAVY} 100%); border-radius:20px; border:2px solid rgba(255,255,255,.16);
+  box-shadow:0 20px 40px rgba(0,0,0,.35); padding:22px 26px 0; }
+.card::before { content:''; position:absolute; left:0; top:28px; width:7px; height:42px; background:${Y}; border-radius:0 4px 4px 0; }
+.card h3 { font:800 25px/1 'Montserrat',sans-serif; letter-spacing:.01em; }
+.card h3 span { color:${Y}; }
+.card h3 small { font:500 15px/1 'Poppins',sans-serif; color:rgba(255,255,255,.65); margin-left:10px; letter-spacing:0; }
+.grid { margin-top:16px; display:grid; grid-template-columns:repeat(8,1fr); gap:10px 10px; }
+.tile .sq { height:74px; border-radius:7px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.18), 0 4px 10px rgba(0,0,0,.25); }
+.tile .nm { margin-top:6px; font:600 13px/1.12 'Poppins',sans-serif; color:#fff; text-align:center; min-height:30px; white-space:nowrap; }
+.spec { position:absolute; left:52px; right:52px; top:1356px; display:flex; justify-content:space-between; align-items:center; font:500 15px/1.3 'Poppins',sans-serif; color:rgba(255,255,255,.75); }
+.spec b { color:${Y}; font-weight:700; }
+.cta { position:absolute; left:52px; right:52px; top:1384px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+.cta .l b { display:block; font:400 40px/.95 'Bebas Neue',sans-serif; color:#fff; letter-spacing:.03em; padding-top:4px; }
+.cta .l span { display:block; margin-top:2px; font:600 14px/1.2 'Poppins',sans-serif; color:rgba(255,255,255,.8); }
+.cta .r { display:flex; align-items:center; gap:14px; }
+.cta .w { display:inline-flex; align-items:center; gap:9px; background:${Y}; color:${NAVY}; border-radius:50px; padding:10px 20px; font:800 25px/1 'Montserrat',sans-serif; white-space:nowrap; }
+.cta .w svg { width:26px; height:26px; }
+.cta .s { font:700 15px/1.35 'Poppins',sans-serif; text-align:right; }
+.cta .s em { font-style:normal; color:${Y}; }
 .guia { position:absolute; pointer-events:none; z-index:99; }
 </style></head><body><div class="pg">
-<div class="top"></div><div class="faixa"></div>
-${splash(770, 360, 160, Y, 13, 120, 420, .45, 12)}
-${splash(1000, 120, 52, '#5B9BF0', 31, 90, 270, .6)}
-
-<img class="logo" src="img/logo-branco.png" alt="Tintas Laet">
-<div class="kick">NOVAS CORES</div>
-<div class="t1">AZULEJO NOVO<br><b>SEM QUEBRAR</b><br>NADA</div>
-<div class="t2">Pinte azulejo, cozinha, banheiro e metal com a <b>Epóxi Base Água Laet</b>. Agora na cor que combina com a sua casa.</div>
+<div class="bar"></div>
+<div class="logo"><img src="img/logo-branco.png" alt="Tintas Laet"></div>
+<div class="ln"></div>
+<div class="t1">EPÓXI BASE ÁGUA</div>
+<div class="t2">AGORA EM 16 CORES</div>
+<div class="t3">RENOVE SEM QUEBRAR</div>
+<div class="wave"></div><div class="chao"></div>
 <img class="lata" src="img/epoxibaseagua.png" alt="Tinta Epóxi Base Água Laet">
-<div class="selo"><div class="a">AGORA EM</div><div class="n">16</div><div class="c">CORES</div></div>
-<div class="sec"><h3>Cartela <em>Epóxi Base Água</em></h3><i></i></div>
-<div class="wall">${tiles}</div>
-<div class="aviso"><span>As cores impressas podem variar. Confira no leque da loja.</span><span>Galão 3,6L · Quarto 900ml</span></div>
-<div class="ben">
- <div>${ICO.azulejo}Renova sem quebrar</div>
- <div>${ICO.relogio}Secagem rápida</div>
- <div>${ICO.gota}Totalmente lavável</div>
- <div>${ICO.ar}Sem cheiro forte</div>
-</div>
+<div class="tag"><b>AZULEJO NOVO</b><span>sem quebrar nada</span></div>
+<div class="tag tag2"><b>SECA RÁPIDO</b><span>e sem cheiro forte</span></div>
+<div class="card"><h3>CARTELA <span>EPÓXI BASE ÁGUA</span><small>· 16 cores</small></h3><div class="grid">${CORES.map(([n, h]) => `<div class="tile"><div class="sq" style="background:${h}"></div><div class="nm">${n}</div></div>`).join('')}</div></div>
+<div class="spec"><span>Azulejo · pastilha · PVC · alvenaria · madeira · metal</span><span><b>Acetinado</b> · Galão 3,6L e 900ml · Cores aproximadas, confira na loja</span></div>
 <div class="cta"><div class="l"><b>ESCOLHA SUA COR NO BALCÃO</b><span>Parcele em até 12x sem juros (consulte as condições)</span></div>
- <div class="r"><div class="w">${ICO.wa}(11) 97714-0964</div><div class="s"><em>@Tintaslaet</em> · tintaslaet.com</div></div></div>
-<div class="base"></div>
+ <div class="r"><div class="w">${ICO.wa}(11) 97714-0964</div><div class="s"><em>@tintaslaet</em><br>tintaslaet.com</div></div></div>
 ${process.argv.includes('--guias') ? `<div class="guia" style="inset:10px;border:3px dashed red"></div><div class="guia" style="left:40px;right:40px;top:70px;bottom:70px;border:3px dashed lime"></div>` : ''}
 </div></body></html>`;
 
