@@ -175,3 +175,8 @@ Se sim, salvar no arquivo mais adequado (`_memoria/empresa.md`, `preferencias.md
 
 Ao terminar uma tarefa que mudou algo relevante, perguntar:
 > "Isso mudou algo no teu contexto. Quer que eu atualize a memória?"
+
+## Cérebro do Kevin (ler no começo)
+1. Ler no início o repositório privado `kevinlaet/C-rebro-do-Kevin`: `README.md` e `REGRAS-DE-SEPARACAO.md`.
+2. Usar `compartilhado/` (método) e **só** a pasta desta marca, `marcas/tintas-laet/`. Nunca dado, preço ou identidade de outra marca.
+3. Aprendeu um método? Registrar em `compartilhado/`. Dado ou preço desta marca vai só na pasta dela.
