@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Tintas Laet — Aviso de Natal (feed)</title><style>
+@font-face { font-family:'Bebas Neue'; src:url('fonts/bebas-neue-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family:'Montserrat'; font-weight:700; src:url('fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family:'Montserrat'; font-weight:800; src:url('fonts/montserrat-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family:'Poppins'; font-weight:600; src:url('fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family:'Poppins'; font-weight:700; src:url('fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:#010812; }
+.slide { width:1080px; position:relative; overflow:hidden; color:#fff;
+  background:radial-gradient(ellipse 900px 700px at 50% 40%, rgba(48,120,240,.55) 0%, rgba(13,71,161,0) 70%),linear-gradient(180deg,#0B3E8F 0%,#08367F 22%,#062B63 52%,#041F4A 78%,#021430 100%); }
+.grain { position:absolute; inset:0; z-index:40; pointer-events:none; opacity:.08; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); }
+.vig { position:absolute; inset:0; z-index:39; pointer-events:none; background:radial-gradient(ellipse 760px 1150px at 50% 45%, transparent 60%, rgba(0,4,14,.6) 100%); }
+.frame { position:absolute; inset:34px; z-index:38; border:2px solid rgba(255,224,130,.42); border-radius:40px; pointer-events:none; }
+.frame::after { content:''; position:absolute; inset:10px; border:1px solid rgba(255,224,130,.18); border-radius:32px; }
+.fx { position:absolute; inset:0; z-index:2; } .fx2 { position:absolute; inset:0; z-index:30; pointer-events:none; }
+.bola { position:absolute; z-index:12; overflow:visible; }
+.spk { position:absolute; z-index:31; filter:drop-shadow(0 0 12px rgba(255,224,130,.95)); }
+.logo { position:absolute; left:0; right:0; z-index:10; text-align:center; }
+.logo img { object-fit:contain; filter:drop-shadow(0 4px 18px rgba(0,0,0,.45)); }
+.lbl { position:absolute; left:0; right:0; z-index:10; display:flex; align-items:center; justify-content:center; gap:22px;
+  font:700 27px/1 'Montserrat',sans-serif; letter-spacing:.34em; color:#FFE082; padding-left:.34em; }
+.lbl::before,.lbl::after { content:''; width:96px; height:2px; background:linear-gradient(90deg,rgba(255,224,130,0),#FFE082); }
+.lbl::after { transform:scaleX(-1); }
+.ouro { background:linear-gradient(180deg,#FFFBEA 0%,#FFE9A6 30%,#FFD24D 60%,#F2B200 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.h1 { position:absolute; z-index:10; font:400 150px/.9 'Bebas Neue',sans-serif; letter-spacing:.02em; padding-top:24px;
+  filter:drop-shadow(0 4px 0 #062B63) drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+.glow { position:absolute; z-index:3; border-radius:50%; background:radial-gradient(circle, rgba(255,214,90,.30) 0%, rgba(255,193,7,.10) 38%, rgba(255,193,7,0) 68%); }
+.masc { position:absolute; z-index:8; filter:drop-shadow(0 28px 34px rgba(0,0,0,.5)); }
+.panel { position:absolute; z-index:20; border-radius:34px;
+  background:linear-gradient(180deg,#0A2C68,#03163A); border:2px solid rgba(255,224,130,.55);
+  box-shadow:0 30px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+.hd { text-align:center; font:800 25px/1 'Montserrat',sans-serif; letter-spacing:.3em; color:#FFE082; padding-left:.3em; }
+.hd small { display:block; margin-top:9px; font:600 23px/1 'Poppins',sans-serif; letter-spacing:.02em; color:rgba(255,255,255,.75); }
+.row { display:flex; align-items:center; gap:24px; border-radius:24px; }
+.row .ic { flex:none; width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,193,7,.12); border:2px solid rgba(255,193,7,.55); }
+.row .ic svg { width:42px; height:42px; }
+.row .k { font:800 24px/1 'Montserrat',sans-serif; letter-spacing:.18em; color:#FFE082; }
+.row .v { font:400 84px/.9 'Bebas Neue',sans-serif; letter-spacing:.01em; padding-top:8px; white-space:nowrap; }
+.row .v small { font-size:.62em; color:rgba(255,255,255,.8); margin-right:.18em; }
+.row .s { font:600 24px/1.2 'Poppins',sans-serif; color:rgba(255,255,255,.78); margin-top:4px; }
+.row.ab { background:rgba(255,255,255,.06); border:1px solid rgba(255,224,130,.22); }
+.row.fe { background:linear-gradient(135deg,#E53935 0%,#C62828 55%,#9E1B1B 100%); border:2px solid rgba(255,205,210,.55);
+  box-shadow:0 14px 30px rgba(120,0,0,.45), inset 0 2px 0 rgba(255,255,255,.28); }
+.row.fe .ic { background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.7); }
+.row.fe .k { color:#FFE082; } .row.fe .s { color:rgba(255,255,255,.9); }
+.row.vo { border-top:1px solid rgba(255,224,130,.22); border-radius:0; }
+.cta { position:absolute; left:50%; transform:translateX(-50%); z-index:20; display:flex; align-items:center; gap:16px; white-space:nowrap;
+  background:linear-gradient(180deg,#FFD54F,#FFC107); color:#062B63; font:800 40px/1 'Montserrat',sans-serif; padding:18px 46px; border-radius:60px;
+  box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 0 6px rgba(255,193,7,.16), inset 0 2px 0 rgba(255,255,255,.5); }
+.cta svg { width:44px; height:44px; fill:#062B63; }
+.sub { position:absolute; left:0; right:0; z-index:20; text-align:center; font:700 28px/1 'Poppins',sans-serif; }
+.sub b { color:#FFE082; }
+
+.slide { height:1350px; }
+.frame { inset:28px; }
+.logo { top:70px; } .logo img { height:150px; margin:-36px 0 -34px; }
+.lbl { top:236px; font-size:24px; }
+.h1 { left:0; right:0; top:266px; text-align:center; font-size:106px; white-space:nowrap; }
+.h1 .l2 { color:#fff; }
+.glow { left:-40px; top:520px; width:640px; height:640px; }
+.masc { left:-6px; top:476px; width:510px; -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 83%); mask-image:linear-gradient(180deg,#000 70%,transparent 83%); }
+.panel { left:462px; right:58px; top:430px; padding:22px 22px 12px; }
+.hd { font-size:21px; } .hd small { font-size:19px; }
+.row { margin-top:12px; padding:12px 16px; gap:18px; }
+.row .ic { width:64px; height:64px; } .row .ic svg { width:36px; height:36px; }
+.row .k { font-size:20px; } .row .v { font-size:76px; } .row .s { font-size:21px; }
+.row { margin-top:14px; padding:14px 16px; }
+.row.vo { margin-top:8px; padding:14px 16px 4px; }
+.cta { top:1140px; font-size:36px; padding:16px 42px; } .cta svg { width:40px; height:40px; }
+.sub { top:1226px; font-size:25px; }
+</style></head><body><div class="slide">
+ <div class="fx"></div>
+ <svg class="bola" style="left:60px;top:0" width="80" height="182">
+<defs><radialGradient id="b600" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#FF5252"/><stop offset="1" stop-color="#9E1414"/></radialGradient></defs>
+<line x1="40" y1="0" x2="40" y2="90" stroke="#FFE082" stroke-width="2" opacity=".8"/>
+<rect x="28" y="86" width="24" height="16" rx="3" fill="#D9A400"/>
+<circle cx="40" cy="138" r="36" fill="url(#b600)"/>
+<path d="M14.799999999999999,138 A25.2,9 0 0 0 65.19999999999999,138" stroke="#FFE082" stroke-width="3" fill="none" opacity=".7"/></svg><svg class="bola" style="left:150px;top:0" width="56" height="108">
+<defs><radialGradient id="b1500" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#FFD54F"/><stop offset="1" stop-color="#B88600"/></radialGradient></defs>
+<line x1="28" y1="0" x2="28" y2="40" stroke="#FFE082" stroke-width="2" opacity=".8"/>
+<rect x="16" y="36" width="24" height="16" rx="3" fill="#D9A400"/>
+<circle cx="28" cy="76" r="24" fill="url(#b1500)"/>
+<path d="M11.2,76 A16.799999999999997,6 0 0 0 44.8,76" stroke="#FFE082" stroke-width="3" fill="none" opacity=".7"/></svg><svg class="bola" style="left:880px;top:0" width="64" height="126">
+<defs><radialGradient id="b8800" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#64A8FF"/><stop offset="1" stop-color="#0D47A1"/></radialGradient></defs>
+<line x1="32" y1="0" x2="32" y2="50" stroke="#FFE082" stroke-width="2" opacity=".8"/>
+<rect x="20" y="46" width="24" height="16" rx="3" fill="#D9A400"/>
+<circle cx="32" cy="90" r="28" fill="url(#b8800)"/>
+<path d="M12.4,90 A19.599999999999998,7 0 0 0 51.6,90" stroke="#FFE082" stroke-width="3" fill="none" opacity=".7"/></svg><svg class="bola" style="left:950px;top:0" width="84" height="206">
+<defs><radialGradient id="b9500" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="#FFD54F"/><stop offset="1" stop-color="#B88600"/></radialGradient></defs>
+<line x1="42" y1="0" x2="42" y2="110" stroke="#FFE082" stroke-width="2" opacity=".8"/>
+<rect x="30" y="106" width="24" height="16" rx="3" fill="#D9A400"/>
+<circle cx="42" cy="160" r="38" fill="url(#b9500)"/>
+<path d="M15.4,160 A26.599999999999998,9.5 0 0 0 68.6,160" stroke="#FFE082" stroke-width="3" fill="none" opacity=".7"/></svg>
+ <div class="logo"><img src="../../../../identidade/logotipo branco-remove-bg-io.png" alt="Tintas Laet"></div>
+ <div class="lbl">AVISO DE NATAL</div>
+ <div class="h1"><span class="ouro">ANTECIPE SUAS </span><span class="l2">COMPRAS!</span></div>
+ <div class="glow"></div>
+ <img class="masc" src="laetinho-natal.png" alt="Laetinho, mascote da Tintas Laet">
+ <div class="panel">
+  <div class="hd">HORÁRIO DE NATAL<small>Vale para as 6 lojas</small></div>
+  
+  <div class="row ab "><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.6 15.2l2.3 2.2 4.6-4.6"/></svg></div><div><div class="k">ABERTAS ATÉ</div><div class="v"><small>QUARTA,</small>23/12</div></div></div>
+  <div class="row fe "><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9.5 13l5 5M14.5 13l-5 5"/></svg></div><div><div class="k">LOJAS FECHADAS</div><div class="v">24 A 27/12</div><div class="s">de quinta a domingo</div></div></div>
+  <div class="row vo "><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21"/><circle cx="14.5" cy="12.5" r="1" fill="#FFC107"/></svg></div><div><div class="k">VOLTAMOS</div><div class="v"><small>SEGUNDA,</small>28/12</div><div class="s">em horário normal</div></div></div>
+ </div>
+ <div class="cta"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>(11) 97714-0964</div>
+ <div class="sub"><b>@Tintaslaet</b> · tintaslaet.com</div>
+ <div class="fx2"></div><div class="vig"></div><div class="frame"></div><div class="grain"></div>
+</div><script>
+const sl=document.querySelector('.slide'),fx=sl.querySelector('.fx'),fx2=sl.querySelector('.fx2'); let s=9; const r=()=>{s=(s*9301+49297)%233280;return s/233280;};
+const spark=(x,y,sz,c)=>sl.insertAdjacentHTML('beforeend',`<svg class="spk" style="left:${x}px;top:${y}px;width:${sz}px;height:${sz}px" viewBox="0 0 40 40"><path d="M20 0 C21.5 14 26 18.5 40 20 C26 21.5 21.5 26 20 40 C18.5 26 14 21.5 0 20 C14 18.5 18.5 14 20 0Z" fill="${c}"/></svg>`);
+for(let i=0;i<22;i++){const x=r()*1080,y=r()*944.9999999999999,d=24+r()*90; const b=document.createElement('div'); Object.assign(b.style,{position:'absolute',borderRadius:'50%',left:x+'px',top:y+'px',width:d+'px',height:d+'px',background:r()<.6?'rgba(255,214,90,.16)':'rgba(140,190,255,.14)',filter:`blur(${6+r()*14}px)`}); fx.appendChild(b);}
+const livre=[[450,440,1040,1300],[200,1130,880,1300]];
+for(let i=0;i<90;i++){const x=r()*1080,y=r()*1310; if(livre.some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d)) continue; const d=4+r()*12,bl=r()<.35?2.5:0; const f=document.createElement('div'); Object.assign(f.style,{position:'absolute',left:x+'px',top:y+'px',width:d+'px',height:d+'px',borderRadius:'50%',background:'#fff',opacity:.45+r()*.5,filter:bl?`blur(${bl}px)`:'none',boxShadow:'0 0 10px rgba(255,255,255,.6)'}); (r()<.75?fx:fx2).appendChild(f);}
+</script>
+<script>[[70,430,36,'#FFFFFF'],[400,520,28,'#FFE082'],[60,880,30,'#FFE082']].forEach(a=>spark(...a));</script></body></html>
